@@ -1,0 +1,47 @@
+.container-about {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: #a3a3a3ff;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  color: #0a74da;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 150px;
+  gap: 20px;
+}
+
+.grid-item {
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(195, 194, 194, 0.75);
+  overflow: hidden;
+}
+
+.small {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.medium {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.narrowLong {
+  grid-column: span 1;
+  grid-row: span 2;
+}
