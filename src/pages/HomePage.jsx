@@ -4,6 +4,7 @@ import { GameCarouselContext } from "../contexts/GameCarouselContext";
 import Carousel from "../components/Carousel";
 import CreatorsGrid from "../components/Creators";
 import { helix } from 'ldrs'
+import { Link } from "react-router";
 helix.register()
 
 
@@ -35,23 +36,26 @@ export default function HomePage({ onAddCartItems }) {
           <h2 className="mb-3">ESPLORA UN MONDO DI GIOCHI</h2>
           <div className="row gy-4">
             {games.map(game => (
-              <div className="col-12 col-md-4 col-lg-3" key={game.id}>
-                <div className="card card-glow text-bg-dark position-relative rounded bg-transparent p-1">
-                  <img src={game.background_image} className="card-img" alt={game.name} />
-                  <div className="card-img-overlay d-flex flex-column p-3">
-                    <h5 className="card-title mt-auto">{game.name}</h5>
-                    <p className="card-text">{game.released}</p>
-                    <p className="card-text"><strong>rating:</strong> {game.rating}</p>
-                    <button
-                      className="btn btn-outline-primary d-flex ms-auto"
-                      onClick={() => onAddCartItems(game)}
-                    >
-                      <p className="me-1 ms-auto fs-7 game-price">{`${game.price} €`}</p>
-                      <i className="bi bi-cart4 fs-5"></i>
-                    </button>
-                  </div>
+                <div className="col-12 col-md-4 col-lg-3" key={game.id}>
+                    <Link to={`/detail/${game.id}`}>
+                        <div className="card card-glow text-bg-dark position-relative rounded bg-transparent p-1">
+                        <img src={game.background_image} className="card-img" alt={game.name} />
+                        <div className="card-img-overlay d-flex flex-column p-3">
+                            <h5 className="card-title mt-auto">{game.name}</h5>
+                            <p className="card-text">{game.released}</p>
+                            <p className="card-text"><strong>rating:</strong> {game.rating}</p>
+                            <button
+                            className="btn btn-outline-primary d-flex ms-auto"
+                            onClick={() => onAddCartItems(game)}
+                            >
+                            <p className="me-1 ms-auto fs-7 game-price">{`${game.price} €`}</p>
+                            <i className="bi bi-cart4 fs-5"></i>
+                            </button>
+                        </div>
+                        </div>
+                    </Link>
                 </div>
-              </div>
+                
             ))}
           </div>
         </section>

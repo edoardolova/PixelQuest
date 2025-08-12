@@ -34,7 +34,6 @@ a{
   &:hover{
     scale: 1.2;
     transform: translateY(-3px);
-    color: #8f00ff !important;
   }
 }
 
@@ -193,4 +192,9 @@ a{
   align-items: center;
   justify-content: center;
   z-index: 2000;
+}
+
+
+Link{
+  text-decoration: none;
 }

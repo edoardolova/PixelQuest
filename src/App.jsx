@@ -9,6 +9,7 @@ import About from './pages/About';
 import SearchPage from './pages/SearchPage';
 import { HomeProvider } from './contexts/HomeContext';
 import { GameCarouselProvider } from './contexts/GameCarouselContext';
+import DetailPage from './pages/DetailPage';
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -47,6 +48,7 @@ function App() {
                 <Route path='/' element={<HomePage onAddCartItems={addCartItems} />} />
                 <Route path='/about' element={<About />} />
                 <Route path='/search' element={<SearchPage onAddCartItems={addCartItems}/>} />
+                <Route path='/detail/:id' element={<DetailPage onAddCartItems={addCartItems}/>} />
               </Route>
             </Routes>
 

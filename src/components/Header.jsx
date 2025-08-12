@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useContext } from "react";
 import { SearchContext } from "../contexts/SearchContext"; 
 
@@ -21,9 +21,9 @@ export default function Header({ cartItems }) {
           <ul className="navbar-nav me-auto mb-2 mb-lg-0 mx-auto">
             {menu.map((item) => (
               <li className="nav-item" key={item.id}>
-                <Link className="nav-link text-white fs-5" to={item.to}>
+                <NavLink className="nav-link text-white fs-5" to={item.to}>
                   {item.text}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>
